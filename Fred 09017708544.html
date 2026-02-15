@@ -1,0 +1,1663 @@
+<!DOCTYPE html>  
+<html lang="fa" dir="rtl">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />  
+  <meta name="apple-mobile-web-app-capable" content="yes">  
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">  
+  <meta name="apple-mobile-web-app-title" content="The Fred Exam">  
+  <meta name="mobile-web-app-capable" content="yes">  
+  <title>The Fred Exam - سیستم تست زبان انگلیسی</title>  
+  <style>  
+    * {   
+      margin: 0;   
+      padding: 0;   
+      box-sizing: border-box;   
+      -webkit-tap-highlight-color: transparent;  
+    }  
+    
+    :root {  
+      --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);  
+      --bg-container: white;  
+      --text-primary: #333;  
+      --text-secondary: #666;  
+      --border-color: #e9ecef;  
+      --shadow: 0 10px 30px rgba(0,0,0,0.2);  
+    }  
+
+    .dark-mode {  
+      --bg-primary: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);  
+      --bg-container: #1a1a1a;  
+      --text-primary: #ffffff;  
+      --text-secondary: #cccccc;  
+      --border-color: #444;  
+      --shadow: 0 10px 30px rgba(0,0,0,0.5);  
+    }  
+
+    body {   
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;  
+      padding: 15px;   
+      background: var(--bg-primary);   
+      min-height: 100vh;  
+      min-height: -webkit-fill-available;  
+      -webkit-touch-callout: none;  
+      -webkit-user-select: none;  
+      user-select: none;  
+      color: var(--text-primary);  
+      transition: all 0.3s ease;  
+    }  
+
+    .container {   
+      background: var(--bg-container);   
+      border-radius: 20px;   
+      padding: 20px;   
+      box-shadow: var(--shadow);   
+      margin: 10px auto;   
+      max-width: 800px;   
+      transition: all 0.3s ease;  
+      -webkit-overflow-scrolling: touch;  
+    }  
+
+    .creator {   
+      text-align: center;   
+      color: var(--text-secondary);   
+      margin-bottom: 20px;   
+      font-size: 16px;   
+      font-weight: bold;   
+    }  
+
+    .theme-toggle {  
+      position: fixed;  
+      top: 20px;  
+      left: 20px;  
+      background: rgba(255,255,255,0.9);  
+      border: none;  
+      border-radius: 50%;  
+      width: 50px;  
+      height: 50px;  
+      cursor: pointer;  
+      display: flex;  
+      align-items: center;  
+      justify-content: center;  
+      font-size: 20px;  
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);  
+      z-index: 1000;  
+      transition: all 0.3s ease;  
+      -webkit-tap-highlight-color: rgba(0,122,255,0.2);  
+      touch-action: manipulation;  
+    }  
+
+    .dark-mode .theme-toggle {  
+      background: rgba(0,0,0,0.7);  
+      color: #FFD93D;  
+    }  
+
+    .mode-selector {  
+      background: #f8f9fa;  
+      border: 2px solid #e9ecef;  
+      border-radius: 15px;  
+      padding: 15px;  
+      margin: 15px 0;  
+      text-align: center;  
+    }  
+
+    .dark-mode .mode-selector {  
+      background: #2d2d2d;  
+      border-color: #444;  
+    }  
+
+    .mode-buttons {  
+      display: flex;  
+      gap: 10px;  
+      margin: 15px 0;  
+      flex-wrap: wrap;  
+    }  
+
+    .mode-btn {  
+      flex: 1;  
+      min-width: 140px;  
+      padding: 12px;  
+      border: 3px solid #e9ecef;  
+      border-radius: 12px;  
+      background: white;  
+      cursor: pointer;  
+      font-weight: bold;  
+      font-size: 14px;  
+      transition: all 0.3s ease;  
+      color: #333;  
+      -webkit-tap-highlight-color: rgba(0,122,255,0.2);  
+      touch-action: manipulation;  
+    }  
+
+    .dark-mode .mode-btn {  
+      background: #2d2d2d;  
+      border-color: #444;  
+      color: white;  
+    }  
+
+    .mode-btn.active {  
+      border-color: #007AFF;  
+      background: #007AFF;  
+      color: white;  
+      transform: scale(1.05);  
+    }  
+
+    /* استایل انتخاب نوع سوال (لغت یا جمله) */
+    .question-type-selector {  
+      background: #f8f9fa;  
+      border: 2px solid #e9ecef;  
+      border-radius: 15px;  
+      padding: 15px;  
+      margin: 15px 0;  
+    }  
+
+    .dark-mode .question-type-selector {  
+      background: #2d2d2d;  
+      border-color: #444;  
+    }  
+
+    .type-buttons {  
+      display: flex;  
+      gap: 10px;  
+      margin: 15px 0;  
+      flex-wrap: wrap;  
+    }  
+
+    .type-btn {  
+      flex: 1;  
+      padding: 12px;  
+      border: 3px solid #e9ecef;  
+      border-radius: 12px;  
+      background: white;  
+      cursor: pointer;  
+      font-weight: bold;  
+      font-size: 14px;  
+      transition: all 0.3s ease;  
+      color: #333;  
+    }  
+
+    .dark-mode .type-btn {  
+      background: #2d2d2d;  
+      border-color: #444;  
+      color: white;  
+    }  
+
+    .type-btn.active {  
+      border-color: #007AFF;  
+      background: #007AFF;  
+      color: white;  
+    }  
+
+    .test-count-selector {  
+      background: #f8f9fa;  
+      border: 2px solid #e9ecef;  
+      border-radius: 15px;  
+      padding: 15px;  
+      margin: 15px 0;  
+    }  
+
+    .dark-mode .test-count-selector {  
+      background: #2d2d2d;  
+      border-color: #444;  
+    }  
+
+    .count-buttons {  
+      display: flex;  
+      gap: 10px;  
+      margin: 15px 0;  
+      flex-wrap: wrap;  
+    }  
+
+    .count-btn {  
+      flex: 1;  
+      min-width: 60px;  
+      padding: 12px;  
+      border: 3px solid #e9ecef;  
+      border-radius: 12px;  
+      background: white;  
+      cursor: pointer;  
+      font-weight: bold;  
+      font-size: 14px;  
+      transition: all 0.3s ease;  
+      color: #333;  
+    }  
+
+    .dark-mode .count-btn {  
+      background: #2d2d2d;  
+      border-color: #444;  
+      color: white;  
+    }  
+
+    .count-btn.active {  
+      border-color: #007AFF;  
+      background: #007AFF;  
+      color: white;  
+    }  
+
+    .single-question {   
+      background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);   
+      border: 3px solid #007AFF;   
+      border-radius: 25px;   
+      padding: 30px;   
+      margin: 20px 0;   
+      text-align: center;  
+      animation: slideIn 0.5s ease;  
+    }  
+
+    @keyframes slideIn {  
+      from { opacity: 0; transform: translateX(20px); }  
+      to { opacity: 1; transform: translateX(0); }  
+    }  
+
+    .word-display {  
+      font-size: 24px;  
+      font-weight: bold;  
+      margin: 20px 0;  
+      color: #007AFF;  
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);  
+      animation: bounce 0.5s ease;  
+      line-height: 1.6;  
+    }  
+
+    @keyframes bounce {  
+      0% { transform: scale(0.9); }  
+      100% { transform: scale(1); }  
+    }  
+
+    .type-badge {  
+      display: inline-block;  
+      padding: 4px 12px;  
+      border-radius: 20px;  
+      font-size: 12px;  
+      font-weight: bold;  
+      margin-right: 10px;  
+    }  
+
+    .type-badge.word {  
+      background: #FF9500;  
+      color: white;  
+    }  
+
+    .type-badge.sentence {  
+      background: #AF52DE;  
+      color: white;  
+    }  
+
+    .progress-indicator {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      margin-bottom: 20px;  
+      padding: 15px;  
+      background: #f8f9fa;  
+      border-radius: 50px;  
+    }  
+
+    .dark-mode .progress-indicator {  
+      background: #2d2d2d;  
+    }  
+
+    .question-counter {  
+      background: #007AFF;  
+      color: white;  
+      padding: 8px 25px;  
+      border-radius: 25px;  
+      font-size: 16px;  
+      font-weight: bold;  
+    }  
+
+    .speak-btn {  
+      background: linear-gradient(135deg, #34C759 0%, #30A14E 100%);  
+      color: white;  
+      border: none;  
+      border-radius: 50px;  
+      padding: 10px 20px;  
+      font-size: 14px;  
+      font-weight: bold;  
+      display: inline-flex;  
+      align-items: center;  
+      gap: 8px;  
+      cursor: pointer;  
+      transition: all 0.3s ease;  
+      box-shadow: 0 4px 12px rgba(52,199,89,0.3);  
+      width: auto;  
+      margin: 10px 0;  
+    }  
+
+    .speak-btn:hover {  
+      transform: scale(1.05);  
+    }  
+
+    .speak-btn:active {  
+      transform: scale(0.95);  
+    }  
+
+    .options-container {  
+      margin-top: 30px;  
+    }  
+
+    .option {  
+      display: flex;  
+      align-items: center;  
+      background: white;  
+      border: 2px solid #E5E5EA;  
+      border-radius: 12px;  
+      padding: 16px;  
+      margin: 12px 0;  
+      cursor: pointer;  
+      transition: all 0.2s ease;  
+      color: #333;  
+      -webkit-tap-highlight-color: rgba(0,122,255,0.1);  
+      touch-action: manipulation;  
+      font-size: 18px;  
+    }  
+
+    .dark-mode .option {  
+      background: #2d2d2d;  
+      border-color: #444;  
+      color: white;  
+    }  
+
+    .option.selected {  
+      background: #007AFF10;  
+      border-color: #007AFF;  
+      border-width: 3px;  
+      transform: translateY(-2px);  
+      box-shadow: 0 5px 15px rgba(0,122,255,0.2);  
+    }  
+
+    .option input[type="radio"] {  
+      margin-left: 12px;  
+      width: 22px;  
+      height: 22px;  
+      accent-color: #007AFF;  
+      cursor: pointer;  
+    }  
+
+    .auto-next-message {  
+      display: inline-block;  
+      margin-top: 20px;  
+      padding: 10px 20px;  
+      background: #34C75920;  
+      color: #34C759;  
+      border-radius: 20px;  
+      font-size: 14px;  
+    }  
+
+    button {  
+      min-height: 48px;  
+      padding: 12px 16px;  
+      border: none;  
+      border-radius: 12px;  
+      font-size: 15px;  
+      font-weight: 600;  
+      color: white;  
+      cursor: pointer;  
+      margin: 6px 0;  
+      transition: all 0.2s ease;  
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);  
+      width: 100%;  
+      touch-action: manipulation;  
+      -webkit-tap-highlight-color: transparent;  
+    }  
+
+    button:active {  
+      transform: scale(0.98);  
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);  
+    }  
+
+    .btn-primary { background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%); }  
+    .btn-success { background: linear-gradient(135deg, #34C759 0%, #30A14E 100%); }  
+    .btn-warning { background: linear-gradient(135deg, #FF9500 0%, #E68500 100%); }  
+    .btn-danger { background: linear-gradient(135deg, #FF3B30 0%, #D70015 100%); }  
+    .btn-secondary { background: linear-gradient(135deg, #8E8E93 0%, #6D6D72 100%); }  
+    .btn-info { background: linear-gradient(135deg, #5AC8FA 0%, #007AFF 100%); }  
+    .btn-purple { background: linear-gradient(135deg, #AF52DE 0%, #8944AB 100%); }  
+
+    .speed-control {  
+      background: #f8f9fa;  
+      border: 2px solid #e9ecef;  
+      border-radius: 15px;  
+      padding: 15px;  
+      margin: 15px 0;  
+    }  
+
+    .dark-mode .speed-control {  
+      background: #2d2d2d;  
+      border-color: #444;  
+    }  
+
+    .speed-options {  
+      display: flex;  
+      gap: 10px;  
+      margin-top: 10px;  
+    }  
+
+    .speed-btn {  
+      flex: 1;  
+      padding: 10px;  
+      border: 2px solid #e9ecef;  
+      border-radius: 8px;  
+      background: white;  
+      cursor: pointer;  
+      transition: all 0.3s ease;  
+      color: #333;  
+      box-shadow: none;  
+      min-height: 40px;  
+    }  
+
+    .dark-mode .speed-btn {  
+      background: #2d2d2d;  
+      border-color: #444;  
+      color: white;  
+    }  
+
+    .speed-btn.active {  
+      border-color: #007AFF;  
+      background: #007AFF;  
+      color: white;  
+    }  
+
+    .tab-container {  
+      display: flex;  
+      gap: 10px;  
+      margin: 20px 0;  
+    }  
+
+    .tab {  
+      flex: 1;  
+      padding: 12px;  
+      border: none;  
+      border-radius: 12px;  
+      background: #f8f9fa;  
+      cursor: pointer;  
+      font-weight: bold;  
+      transition: all 0.3s ease;  
+      color: #333;  
+      box-shadow: none;  
+      min-height: 48px;  
+    }  
+
+    .dark-mode .tab {  
+      background: #2d2d2d;  
+      color: white;  
+    }  
+
+    .tab.active {  
+      background: #007AFF;  
+      color: white;  
+    }  
+
+    .tab-content {  
+      display: none;  
+    }  
+
+    .tab-content.active {  
+      display: block;  
+    }  
+
+    .progress-bar {  
+      height: 10px;  
+      background: #e9ecef;  
+      border-radius: 5px;  
+      margin: 20px 0;  
+      overflow: hidden;  
+    }  
+
+    .progress-fill {  
+      height: 100%;  
+      background: linear-gradient(135deg, #34C759 0%, #30A14E 100%);  
+      width: 0%;  
+      transition: width 0.3s ease;  
+    }  
+
+    .final-score {  
+      background: #f8f9fa;  
+      border: 2px solid #e9ecef;  
+      border-radius: 15px;  
+      padding: 20px;  
+      margin-top: 20px;  
+      text-align: center;  
+    }  
+
+    .dark-mode .final-score {  
+      background: #2d2d2d;  
+      border-color: #444;  
+    }  
+
+    .message {  
+      position: fixed;  
+      top: 20px;  
+      right: 20px;  
+      left: 20px;  
+      padding: 16px 20px;  
+      border-radius: 12px;  
+      font-weight: bold;  
+      z-index: 10000;  
+      display: none;  
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);  
+      text-align: center;  
+      animation: slideDown 0.3s ease;  
+    }  
+
+    @keyframes slideDown {  
+      from { transform: translateY(-100%); opacity: 0; }  
+      to { transform: translateY(0); opacity: 1; }  
+    }  
+
+    .user-input {  
+      width: 100%;  
+      padding: 14px;  
+      border: 2px solid #e9ecef;  
+      border-radius: 12px;  
+      font-size: 16px;  
+      margin: 10px 0;  
+      background: white;  
+      color: #333;  
+    }  
+
+    .dark-mode .user-input {  
+      background: #2d2d2d;  
+      border-color: #444;  
+      color: white;  
+    }  
+
+    .user-input-section {  
+      margin: 20px 0;  
+    }  
+
+    .admin-panel {  
+      margin-top: 30px;  
+      padding: 20px;  
+      background: #f8f9fa;  
+      border-radius: 15px;  
+      border: 2px solid #e9ecef;  
+    }  
+
+    .dark-mode .admin-panel {  
+      background: #2d2d2d;  
+      border-color: #444;  
+    }  
+
+    .stats-card {  
+      background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);  
+      border-radius: 12px;  
+      padding: 15px;  
+      margin: 10px 0;  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+    }  
+
+    @media (max-width: 480px) {  
+      .container {  
+        padding: 15px;  
+      }  
+        
+      .theme-toggle {  
+        top: 10px;  
+        left: 10px;  
+        width: 44px;  
+        height: 44px;  
+        font-size: 18px;  
+      }  
+      
+      .mode-buttons, .count-buttons, .action-buttons, .type-buttons {  
+        flex-direction: column;  
+      }  
+      
+      .mode-btn, .count-btn, .type-btn {  
+        width: 100%;  
+      }  
+      
+      .word-display {  
+        font-size: 20px;  
+      }  
+    }  
+  </style>  
+</head>  
+<body>  
+  <button class="theme-toggle" onclick="toggleDarkMode()">🌙</button>  
+  
+  <div class="container">  
+    <h1 style="text-align: center; margin-bottom: 10px;">The Fred Exam</h1>  
+    <div class="creator">ارائه شده توسط <strong>Fred</strong></div>  
+
+    <!-- بخش ثبت نام -->  
+    <div id="userRegistration">  
+      <h3 style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">  
+        <span>👤</span>  
+        <span>ورود به سیستم</span>  
+      </h3>  
+      <p style="color: var(--text-secondary); margin-bottom: 10px;">لطفا نام خود را وارد کنید:</p>  
+      <div class="user-input-section">  
+        <input type="text" id="userNameInput" class="user-input" placeholder="نام شما..." maxlength="50" value="">  
+        <button class="btn-success" onclick="registerUser()">✅ ورود</button>  
+      </div>  
+    </div>  
+
+    <!-- بخش کاربر فعال -->  
+    <div id="userGreeting" style="display: none;">  
+      <div style="background: linear-gradient(135deg, #34C75920 0%, #30A14E20 100%); padding: 20px; border-radius: 15px; text-align: center;">  
+        <span id="greetingText" style="font-size: 20px; font-weight: bold;">سلام کاربر عزیز! 👋</span>  
+        <div style="margin-top: 10px; font-size: 14px; color: var(--text-secondary);">  
+          ⚡ تمام اطلاعات شما ذخیره شده است  
+        </div>  
+      </div>  
+    </div>  
+
+    <!-- انتخاب حالت تمرین -->  
+    <div class="mode-selector">  
+      <h3 style="display: flex; align-items: center; gap: 10px;">  
+        <span>🎯</span>  
+        <span>انتخاب حالت تمرین</span>  
+      </h3>  
+      <div class="mode-buttons">  
+        <button class="mode-btn active" onclick="setPracticeMode('EN_TO_FA', event)">  
+          🇺🇸 → 🇮🇷<br>انگلیسی به فارسی  
+        </button>  
+        <button class="mode-btn" onclick="setPracticeMode('FA_TO_EN', event)">  
+          🇮🇷 → 🇺🇸<br>فارسی به انگلیسی  
+        </button>  
+      </div>  
+    </div>  
+
+    <!-- انتخاب نوع سوال (لغت یا جمله) -->  
+    <div class="question-type-selector">  
+      <h4 style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">  
+        <span>📋</span>  
+        <span>نوع سوالات</span>  
+      </h4>  
+      <div class="type-buttons">  
+        <button class="type-btn active" onclick="setQuestionType('word', event)" id="type-word">  
+          🔤 فقط لغت  
+        </button>  
+        <button class="type-btn" onclick="setQuestionType('sentence', event)" id="type-sentence">  
+          📝 جمله  
+        </button>  
+      </div>  
+    </div>  
+
+    <!-- انتخاب تعداد تست -->  
+    <div class="test-count-selector">  
+      <h4 style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">  
+        <span>🔢</span>  
+        <span>تعداد سوالات تست</span>  
+      </h4>  
+      <div class="count-buttons">  
+        <button class="count-btn active" onclick="setTestCount(30, event)" id="count-30">۳۰</button>  
+        <button class="count-btn" onclick="setTestCount(50, event)" id="count-50">۵۰</button>  
+        <button class="count-btn" onclick="setTestCount(100, event)" id="count-100">۱۰۰</button>  
+      </div>  
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: 14px;">  
+        <span style="color: var(--text-secondary);">  
+          📊 موجودی بانک سوال: <span id="totalQuestionsCount">0</span> لغت  
+        </span>  
+        <span id="testCountWarning" style="color: #FF9500; display: none;"></span>  
+      </div>  
+    </div>  
+
+    <!-- تنظیم سرعت صوت -->  
+    <div class="speed-control">  
+      <h4 style="display: flex; align-items: center; gap: 10px;">  
+        <span>🎚️</span>  
+        <span>تنظیم سرعت خواندن</span>  
+      </h4>  
+      <div class="speed-display" id="speedDisplay" style="text-align: center; margin: 10px 0; color: var(--text-secondary);">  
+        سرعت فعلی: متوسط (۰.۸)  
+      </div>  
+      <div class="speed-options">  
+        <button class="speed-btn" onclick="setSpeechSpeed(0.5, event)">🐌 آهسته</button>  
+        <button class="speed-btn active" onclick="setSpeechSpeed(0.8, event)">🚲 متوسط</button>  
+        <button class="speed-btn" onclick="setSpeechSpeed(1.0, event)">🚀 سریع</button>  
+      </div>  
+    </div>  
+
+    <!-- تب‌ها -->  
+    <div class="tab-container">  
+      <button class="tab active" onclick="switchTab('newTest', event)">📝 تست جدید</button>  
+      <button class="tab" onclick="switchTab('practiceMistakes', event)">📚 تمرین اشتباهات</button>  
+      <button class="tab" onclick="switchTab('history', event)">📊 تاریخچه</button>  
+    </div>  
+
+    <!-- تب تست جدید -->  
+    <div id="newTest" class="tab-content active">  
+      <div class="controls" style="display: flex; gap: 10px; margin-bottom: 20px;">  
+        <button class="btn-primary" id="initAudio" onclick="initAudio()">🔊 فعال‌سازی صدا</button>  
+        <button class="btn-primary" onclick="createNewTest()">🔀 ایجاد تست جدید</button>  
+        <button class="btn-danger" onclick="clearAnswers()" style="flex: 0.5;">🗑️ پاک کردن</button>  
+      </div>  
+
+      <div id="singleQuestionContainer"></div>  
+
+      <div class="progress-bar">  
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>  
+      </div>  
+      <div style="display: flex; justify-content: space-between; margin: 10px 0; color: var(--text-secondary); font-size: 14px;">  
+        <span>پاسخ داده شده:</span>  
+        <span id="progressText">۰/۰</span>  
+      </div>  
+
+      <div id="finalScore" class="final-score" style="display: none;"></div>  
+    </div>  
+
+    <!-- تب تمرین اشتباهات -->  
+    <div id="practiceMistakes" class="tab-content">  
+      <div class="controls" style="display: flex; gap: 10px; margin-bottom: 20px;">  
+        <button class="btn-info" onclick="loadMistakesList()" style="flex: 1;">🔄 بروزرسانی</button>  
+      </div>  
+      <div id="practiceQuestionsContainer"></div>  
+      <div id="startPracticeBtnContainer" style="margin-top: 20px;">  
+        <button class="btn-success" onclick="startMistakePractice()" id="startPracticeBtn" style="display: none;">  
+          🚀 شروع تمرین اشتباهات  
+        </button>  
+      </div>  
+    </div>  
+
+    <!-- تب تاریخچه -->  
+    <div id="history" class="tab-content">  
+      <div class="controls" style="display: flex; gap: 10px; margin-bottom: 20px;">  
+        <button class="btn-secondary" onclick="loadHistoryContent()" style="flex: 1;">📈 بارگذاری تاریخچه</button>  
+      </div>  
+      <div id="historyContainer"></div>  
+    </div>  
+
+    <!-- دکمه مدیریت -->  
+    <div style="text-align: center; margin: 30px 0 20px;">  
+      <button onclick="toggleAdminPanel()" class="btn-warning" style="width: auto; min-width: 200px; padding: 12px 24px;">  
+        🔑 پنل مدیریت  
+      </button>  
+    </div>  
+
+    <!-- پنل مدیریت -->  
+    <div id="adminPanel" class="admin-panel" style="display: none;">  
+      <h3 style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">  
+        <span>👨‍💼</span>  
+        <span>پنل مدیریت - وارد کردن یکجای لغات</span>  
+      </h3>  
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">  
+        <div class="stats-card">  
+          <span>📚 کل سوالات</span>  
+          <span style="font-size: 24px; font-weight: bold;" id="adminTotalQuestions">۰</span>  
+        </div>  
+        <div class="stats-card">  
+          <span>❌ اشتباهات</span>  
+          <span style="font-size: 24px; font-weight: bold;" id="adminTotalMistakes">۰</span>  
+        </div>  
+      </div>  
+
+      <!-- بخش وارد کردن یکجای لغات -->  
+      <div style="margin: 20px 0; padding: 20px; background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%); border-radius: 15px; border: 2px solid #667eea40;">  
+        <h4 style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; color: #667eea;">  
+          <span>📋</span>  
+          <span>وارد کردن یکجای لغات</span>  
+        </h4>  
+        <p style="margin-bottom: 15px; font-size: 14px; color: var(--text-secondary);">  
+          ✅ برای لغت: کلمه انگلیسی | معنی فارسی<br>  
+          ✅ برای جمله: جمله انگلیسی | معنی فارسی  
+        </p>  
+        <textarea id="bulkWordsInput" rows="12" class="user-input" style="font-family: monospace; direction: ltr; text-align: left; font-size: 14px; background: #1a1a1a; color: #fff; border-color: #667eea;" placeholder="مثال:
+eat|خوردن
+book|کتاب
+I go home.|من به خانه می‌روم.
+She reads a book.|او کتاب می‌خواند."></textarea>  
+        <div style="display: flex; gap: 10px; margin-top: 15px;">  
+          <button class="btn-purple" onclick="importBulkWords()" style="flex: 2;">📥 وارد کردن همه لغات</button>  
+          <button class="btn-secondary" onclick="clearBulkInput()" style="flex: 1;">🗑️ پاک کردن</button>  
+        </div>  
+        <div id="bulkImportResult" style="margin-top: 15px; padding: 10px; border-radius: 8px; display: none;"></div>  
+      </div>  
+
+      <div style="display: flex; gap: 10px; margin-top: 20px;">  
+        <button class="btn-secondary" onclick="hideAdminPanel()" style="flex: 1;">❌ بستن</button>  
+      </div>  
+    </div>  
+
+    <div id="message" class="message"></div>  
+  </div>  
+
+  <script>  
+    const ADMIN_PASSWORD = "12345678";  
+    
+    let speechSpeed = 0.8;  
+    let currentPracticeMode = "EN_TO_FA";  
+    let questionType = "word"; // "word" یا "sentence"
+    let currentQuestions = [];  
+    let testQuestions = [];  
+    let studentMistakes = [];  
+    let testHistory = [];  
+    let userAnswers = [];  
+    let audioEnabled = false;  
+    let currentTestId = null;  
+    let testStartTime = null;  
+    let studentName = "";  
+    let selectedTestCount = 30;  
+    let currentQuestionIndex = 0;  
+    let autoNextTimeout = null;  
+
+    function initializeApp() {  
+      loadDarkMode();  
+      loadUserData();  
+      loadQuestions();  
+      loadStudentMistakes();  
+      loadTestHistory();  
+      loadSelectedTestCount();  
+      loadSpeechSpeed();  
+      loadQuestionType();  
+      updateAdminStats();  
+      showMessage('🚀 The Fred Exam آماده است!', 'success');  
+    }  
+
+    function loadQuestions() {  
+      const savedQuestions = localStorage.getItem('englishQuestions');  
+      if (savedQuestions) {  
+        currentQuestions = JSON.parse(savedQuestions);  
+      } else {  
+        // نمونه سوالات پیش‌فرض  
+        currentQuestions = [  
+          { id: 1, type: "word", english: "eat", persian: "خوردن" },  
+          { id: 2, type: "word", english: "book", persian: "کتاب" },  
+          { id: 3, type: "word", english: "go", persian: "رفتن" },  
+          { id: 4, type: "sentence", english: "I go home.", persian: "من به خانه می‌روم." },  
+          { id: 5, type: "sentence", english: "She reads a book.", persian: "او کتاب می‌خواند." },  
+          { id: 6, type: "sentence", english: "We play football.", persian: "ما فوتبال بازی می‌کنیم." }  
+        ];  
+        saveQuestions();  
+      }  
+      updateQuestionsCount();  
+    }  
+
+    function saveQuestions() {  
+      localStorage.setItem('englishQuestions', JSON.stringify(currentQuestions));  
+      updateQuestionsCount();  
+      updateAdminStats();  
+    }  
+
+    function updateQuestionsCount() {  
+      const countEl = document.getElementById('totalQuestionsCount');  
+      if (countEl) countEl.textContent = currentQuestions.length;  
+      const adminEl = document.getElementById('adminTotalQuestions');  
+      if (adminEl) adminEl.textContent = currentQuestions.length;  
+    }  
+
+    function loadQuestionType() {  
+      const saved = localStorage.getItem('questionType');  
+      if (saved) {  
+        setQuestionType(saved, null);  
+      }  
+    }  
+
+    function setQuestionType(type, e) {  
+      questionType = type;  
+      
+      document.querySelectorAll('.type-btn').forEach(btn => {  
+        btn.classList.remove('active');  
+      });  
+      
+      if (e) e.target.classList.add('active');  
+      else document.getElementById(`type-${type}`).classList.add('active');  
+      
+      localStorage.setItem('questionType', type);  
+      showMessage(`✅ نوع سوالات به ${type === 'word' ? 'لغت' : 'جمله'} تغییر کرد`, 'success');  
+    }  
+
+    function importBulkWords() {  
+      const textarea = document.getElementById('bulkWordsInput');  
+      const bulkText = textarea.value.trim();  
+      
+      if (!bulkText) {  
+        showMessage('❌ لطفا لغات را وارد کنید', 'error');  
+        return;  
+      }  
+
+      const lines = bulkText.split('\n');  
+      let addedCount = 0;  
+      let skippedCount = 0;  
+      const newQuestions = [];  
+      const existingKeys = new Set(currentQuestions.map(q => q.english + '|' + q.persian));  
+
+      for (const line of lines) {  
+        const trimmedLine = line.trim();  
+        if (!trimmedLine || trimmedLine.startsWith('//') || trimmedLine.startsWith('#')) continue;  
+        
+        const parts = trimmedLine.split('|');  
+        if (parts.length === 2) {  
+          const english = parts[0].trim();  
+          const persian = parts[1].trim();  
+          
+          if (english && persian) {  
+            // تشخیص خودکار نوع (اگر جمله شامل فاصله باشه و بیشتر از 2 کلمه باشه)
+            const wordCount = english.split(' ').length;  
+            const type = (wordCount > 1 && english.includes(' ')) ? "sentence" : "word";  
+            
+            const key = english + '|' + persian;  
+            if (!existingKeys.has(key)) {  
+              const newQuestion = {  
+                id: Date.now() + Math.random() + addedCount,  
+                type: type,  
+                english: english,  
+                persian: persian  
+              };  
+              newQuestions.push(newQuestion);  
+              existingKeys.add(key);  
+              addedCount++;  
+            } else {  
+              skippedCount++;  
+            }  
+          }  
+        }  
+      }  
+
+      if (newQuestions.length > 0) {  
+        currentQuestions = [...currentQuestions, ...newQuestions];  
+        saveQuestions();  
+        
+        const resultDiv = document.getElementById('bulkImportResult');  
+        resultDiv.style.display = 'block';  
+        resultDiv.style.background = '#34C75920';  
+        resultDiv.style.color = '#34C759';  
+        resultDiv.innerHTML = `  
+          ✅ ${addedCount} آیتم جدید با موفقیت اضافه شد<br>  
+          📝 ${newQuestions.filter(q => q.type === 'word').length} لغت جدید<br>  
+          📝 ${newQuestions.filter(q => q.type === 'sentence').length} جمله جدید<br>  
+          ${skippedCount > 0 ? `⚠️ ${skippedCount} آیتم تکراری بود و اضافه نشد` : ''}  
+        `;  
+        
+        showMessage(`✅ ${addedCount} آیتم جدید اضافه شد`, 'success');  
+      } else {  
+        const resultDiv = document.getElementById('bulkImportResult');  
+        resultDiv.style.display = 'block';  
+        resultDiv.style.background = '#FF3B3020';  
+        resultDiv.style.color = '#FF3B30';  
+        resultDiv.innerHTML = `❌ هیچ آیتم جدیدی اضافه نشد (همگی تکراری یا نامعتبر)`;  
+        showMessage('❌ هیچ آیتم جدیدی اضافه نشد', 'warning');  
+      }  
+      
+      updateQuestionsCount();  
+    }  
+
+    function clearBulkInput() {  
+      document.getElementById('bulkWordsInput').value = '';  
+      document.getElementById('bulkImportResult').style.display = 'none';  
+    }  
+
+    function loadUserData() {  
+      const savedName = localStorage.getItem('studentName');  
+      if (savedName) {  
+        studentName = savedName;  
+        document.getElementById('userNameInput').value = studentName;  
+        showUserGreeting();  
+      }  
+    }  
+
+    function registerUser() {  
+      const nameInput = document.getElementById('userNameInput').value.trim();  
+      if (!nameInput) {  
+        showMessage('❌ لطفا نام خود را وارد کنید', 'error');  
+        return;  
+      }  
+        
+      studentName = nameInput;  
+      localStorage.setItem('studentName', studentName);  
+      showUserGreeting();  
+      showMessage(`✅ سلام ${studentName}! خوش آمدید`, 'success');  
+    }  
+
+    function showUserGreeting() {  
+      document.getElementById('userRegistration').style.display = 'none';  
+      document.getElementById('userGreeting').style.display = 'block';  
+      document.getElementById('greetingText').textContent = `سلام ${studentName}! 👋`;  
+    }  
+
+    function setPracticeMode(mode, e) {  
+      currentPracticeMode = mode;  
+      document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));  
+      e.target.classList.add('active');  
+      showMessage(`✅ حالت تمرین به ${mode === 'EN_TO_FA' ? 'انگلیسی به فارسی' : 'فارسی به انگلیسی'} تغییر کرد`, 'success');  
+    }  
+
+    function setTestCount(count, e) {  
+      selectedTestCount = count;  
+      
+      document.querySelectorAll('.count-btn').forEach(btn => {  
+        btn.classList.remove('active');  
+      });  
+      
+      e.target.classList.add('active');  
+      
+      const warning = document.getElementById('testCountWarning');  
+      if (currentQuestions.length < count) {  
+        warning.style.display = 'block';  
+        warning.textContent = `⚠️ فقط ${currentQuestions.length} آیتم موجود است`;  
+      } else {  
+        warning.style.display = 'none';  
+      }  
+      
+      localStorage.setItem('selectedTestCount', count);  
+      showMessage(`✅ تعداد سوالات به ${count} تنظیم شد`, 'success');  
+    }  
+
+    function loadSelectedTestCount() {  
+      const saved = localStorage.getItem('selectedTestCount');  
+      if (saved) {  
+        selectedTestCount = parseInt(saved);  
+        const btn = document.getElementById(`count-${selectedTestCount}`);  
+        if (btn) {  
+          document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));  
+          btn.classList.add('active');  
+        }  
+      }  
+    }  
+
+    function loadSpeechSpeed() {  
+      const saved = localStorage.getItem('speechSpeed');  
+      if (saved) {  
+        speechSpeed = parseFloat(saved);  
+        const speedBtn = document.querySelector(`.speed-btn[onclick*="${speechSpeed}"]`);  
+        if (speedBtn) {  
+          document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));  
+          speedBtn.classList.add('active');  
+        }  
+        const speedNames = { 0.5: "آهسته", 0.8: "متوسط", 1.0: "سریع" };  
+        document.getElementById('speedDisplay').textContent = `سرعت فعلی: ${speedNames[speechSpeed]} (${speechSpeed})`;  
+      }  
+    }  
+
+    function setSpeechSpeed(speed, e) {  
+      speechSpeed = speed;  
+      const speedNames = { 0.5: "آهسته", 0.8: "متوسط", 1.0: "سریع" };  
+      document.getElementById('speedDisplay').textContent = `سرعت فعلی: ${speedNames[speed]} (${speed})`;  
+      
+      document.querySelectorAll('.speed-btn').forEach(btn => btn.classList.remove('active'));  
+      e.target.classList.add('active');  
+      localStorage.setItem('speechSpeed', speed.toString());  
+    }  
+
+    function initAudio() {  
+      if ('speechSynthesis' in window) {  
+        audioEnabled = true;  
+        const btn = document.getElementById('initAudio');  
+        btn.textContent = '🔊 صدا فعال است';  
+        btn.classList.remove('btn-primary');  
+        btn.classList.add('btn-success');  
+        
+        const utterance = new SpeechSynthesisUtterance('Hello');  
+        utterance.volume = 0.5;  
+        utterance.rate = speechSpeed;  
+        utterance.lang = 'en-US';  
+        speechSynthesis.speak(utterance);  
+        
+        showMessage('✅ سیستم صوتی فعال شد', 'success');  
+        return true;  
+      } else {  
+        showMessage('❌ مرورگر شما از خوانش متن پشتیبانی نمی‌کند', 'error');  
+        return false;  
+      }  
+    }  
+
+    function speakText(text) {  
+      if (!audioEnabled) {  
+        showMessage('❌ لطفا ابتدا دکمه فعال‌سازی صدا را بزنید', 'warning');  
+        return;  
+      }  
+      
+      if ('speechSynthesis' in window) {  
+        speechSynthesis.cancel();  
+        
+        setTimeout(() => {  
+          const utterance = new SpeechSynthesisUtterance(text);  
+          utterance.rate = speechSpeed;  
+          utterance.lang = 'en-US';  
+          utterance.volume = 1;  
+          
+          const voices = speechSynthesis.getVoices();  
+          const englishVoice = voices.find(voice =>   
+            voice.lang.includes('en') &&   
+            (voice.name.includes('Samantha') ||   
+             voice.name.includes('Google') ||   
+             voice.name.includes('Daniel') ||
+             voice.name.includes('Alex'))
+          );  
+          
+          if (englishVoice) {  
+            utterance.voice = englishVoice;  
+          }  
+          
+          speechSynthesis.speak(utterance);  
+        }, 100);  
+      }  
+    }  
+
+    function createNewTest() {  
+      if (!studentName) {  
+        showMessage('❌ لطفا ابتدا نام خود را وارد کنید', 'error');  
+        return;  
+      }  
+      
+      if (currentQuestions.length < 3) {  
+        showMessage('❌ حداقل به ۳ سوال نیاز دارید', 'error');  
+        return;  
+      }  
+      
+      if (speechSynthesis) speechSynthesis.cancel();  
+      if (autoNextTimeout) clearTimeout(autoNextTimeout);  
+      
+      // فیلتر کردن سوالات بر اساس نوع انتخاب شده
+      let filteredQuestions = currentQuestions.filter(q => q.type === questionType);
+      
+      if (filteredQuestions.length === 0) {
+        showMessage(`❌ هیچ سوال ${questionType === 'word' ? 'لغتی' : 'جمله‌ای'} وجود ندارد`, 'error');
+        return;
+      }
+      
+      let testCount = Math.min(selectedTestCount, filteredQuestions.length);  
+      
+      currentTestId = 'TEST_' + Date.now();  
+      testStartTime = new Date().toLocaleString('fa-IR');  
+      
+      const shuffled = [...filteredQuestions].sort(() => Math.random() - 0.5);  
+      testQuestions = shuffled.slice(0, testCount);  
+      
+      currentQuestionIndex = 0;  
+      userAnswers = new Array(testQuestions.length).fill(null);  
+      
+      displayCurrentQuestion();  
+      
+      document.getElementById('finalScore').style.display = 'none';  
+      showMessage(`✅ تست جدید با ${testQuestions.length} سوال ${questionType === 'word' ? 'لغتی' : 'جمله‌ای'} ایجاد شد`, 'success');  
+    }  
+
+    function displayCurrentQuestion() {  
+      const container = document.getElementById('singleQuestionContainer');  
+      
+      if (!testQuestions || testQuestions.length === 0 || currentQuestionIndex >= testQuestions.length) {  
+        container.innerHTML = '';  
+        return;  
+      }  
+
+      const question = testQuestions[currentQuestionIndex];  
+      const displayText = currentPracticeMode === "EN_TO_FA" ? question.english : question.persian;  
+      const spokenWord = question.english;  
+      
+      let typeBadge = question.type === 'word' ? 
+        '<span class="type-badge word">🔤 لغت</span>' : 
+        '<span class="type-badge sentence">📝 جمله</span>';
+      
+      let html = `  
+        <div class="single-question">  
+          <div class="progress-indicator">  
+            <span class="question-counter">  
+              سوال ${currentQuestionIndex + 1} از ${testQuestions.length}  
+            </span>  
+            <div style="display: flex; align-items: center; gap: 10px;">
+              ${typeBadge}
+              <button class="speak-btn" onclick="speakText('${spokenWord.replace(/'/g, "\\'")}')">  
+                🔊 شنیدن دوباره  
+              </button>  
+            </div>
+          </div>  
+          
+          <div class="word-display">  
+            ${displayText}  
+          </div>  
+          
+          <div class="options-container" id="current-options">  
+            ${generateOptions(question, currentQuestionIndex)}  
+          </div>  
+      `;  
+      
+      if (currentQuestionIndex < testQuestions.length - 1) {  
+        html += `  
+          <div class="auto-next-message" style="margin-top: 20px;">  
+            ⏱️ پس از انتخاب گزینه، سوال بعدی به صورت خودکار نمایش داده می‌شود  
+          </div>  
+        `;  
+      }  
+      
+      html += `</div>`;  
+      container.innerHTML = html;  
+      
+      setTimeout(() => {  
+        speakText(spokenWord);  
+      }, 200);  
+      
+      updateProgressBar();  
+    }  
+
+    function generateOptions(question, index) {  
+      // انتخاب گزینه‌های غلط از بین سوالات هم‌نوع
+      const sameTypeQuestions = currentQuestions.filter(q => 
+        q.type === question.type && q.id !== question.id
+      );
+      
+      const otherMeanings = sameTypeQuestions.map(q => q.persian);
+      const uniqueOthers = [...new Set(otherMeanings)];
+      
+      let correctAnswer = question.persian;
+      let wrongOptions = uniqueOthers
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      
+      // اگه به اندازه کافی گزینه غلط نبود، از گزینه‌های پیش‌فرض استفاده کن
+      while (wrongOptions.length < 3) {
+        const defaultOptions = ["نمی‌دانم", "اشتباه", "غلط", "چیز دیگر"];
+        wrongOptions.push(defaultOptions[wrongOptions.length]);
+      }
+      
+      const options = [correctAnswer, ...wrongOptions]
+        .sort(() => Math.random() - 0.5);
+      
+      let html = '';  
+      options.forEach((option, optIndex) => {  
+        const isSelected = userAnswers[index] === option;  
+        const letter = String.fromCharCode(65 + optIndex);  
+        html += `  
+          <label class="option ${isSelected ? 'selected' : ''}">  
+            <input type="radio" name="current-question" value="${option.replace(/"/g, '&quot;')}"   
+                   ${isSelected ? 'checked' : ''} onchange="setAnswer(${index}, this.value)">  
+            <span style="margin-left: 12px; font-weight: bold; min-width: 25px;">${letter})</span>  
+            ${option}  
+          </label>  
+        `;  
+      });  
+      
+      return html;  
+    }  
+
+    function setAnswer(index, value) {  
+      userAnswers[index] = value;  
+      updateProgressBar();  
+      
+      const options = document.querySelectorAll('#current-options .option');  
+      options.forEach(opt => opt.classList.remove('selected'));  
+      
+      const selectedLabel = Array.from(options).find(opt =>   
+        opt.querySelector('input')?.value === value  
+      );  
+      if (selectedLabel) selectedLabel.classList.add('selected');  
+      
+      if (currentQuestionIndex < testQuestions.length - 1) {  
+        if (autoNextTimeout) clearTimeout(autoNextTimeout);  
+        autoNextTimeout = setTimeout(() => {  
+          currentQuestionIndex++;  
+          displayCurrentQuestion();  
+        }, 1500);  
+      }  
+      
+      if (currentQuestionIndex === testQuestions.length - 1) {  
+        const allAnswered = userAnswers.every(a => a !== null && a !== '');  
+        if (allAnswered) {  
+          setTimeout(() => {  
+            checkAnswers();  
+          }, 1500);  
+        }  
+      }  
+    }  
+
+    function updateProgressBar() {  
+      const answered = userAnswers.filter(a => a !== null && a !== '').length;  
+      const total = testQuestions.length;  
+      const progress = total > 0 ? (answered / total) * 100 : 0;  
+      document.getElementById('progressFill').style.width = `${progress}%`;  
+      document.getElementById('progressText').textContent = `${answered}/${total}`;  
+    }  
+
+    function clearAnswers() {  
+      if (speechSynthesis) speechSynthesis.cancel();  
+      if (autoNextTimeout) clearTimeout(autoNextTimeout);  
+      userAnswers = new Array(testQuestions.length).fill(null);  
+      currentQuestionIndex = 0;  
+      displayCurrentQuestion();  
+      showMessage('✅ همه پاسخ‌ها پاک شدند', 'success');  
+    }  
+
+    function checkAnswers() {  
+      const answered = userAnswers.filter(a => a !== null && a !== '').length;  
+      const total = testQuestions.length;  
+      
+      if (answered < total) {  
+        showMessage(`❌ لطفا به همه ${total} سوال پاسخ دهید`, 'warning');  
+        return;  
+      }  
+
+      let correctCount = 0;  
+      let newMistakes = [];  
+      
+      testQuestions.forEach((question, index) => {  
+        const isCorrect = userAnswers[index] === question.persian;  
+        
+        if (isCorrect) {  
+          correctCount++;  
+        } else {  
+          newMistakes.push({  
+            id: question.id,  
+            type: question.type,
+            english: question.english,  
+            persian: question.persian,  
+            userAnswer: userAnswers[index],  
+            correctAnswer: question.persian,  
+            date: new Date().toLocaleString('fa-IR'),  
+            mode: currentPracticeMode  
+          });  
+        }  
+      });  
+
+      if (newMistakes.length > 0) {  
+        studentMistakes = [...studentMistakes, ...newMistakes];  
+        if (studentMistakes.length > 1000) {  
+          studentMistakes = studentMistakes.slice(-1000);  
+        }  
+        localStorage.setItem('studentMistakes', JSON.stringify(studentMistakes));  
+        updateAdminStats();  
+      }  
+
+      const score = Math.round((correctCount / total) * 100);  
+      const finalScoreEl = document.getElementById('finalScore');  
+      finalScoreEl.innerHTML = `  
+        <h3 style="margin-bottom: 15px;">🎯 نتیجه تست</h3>  
+        <div style="font-size: 48px; margin: 20px 0; color: ${score >= 70 ? '#34C759' : '#FF3B30'}">  
+          ${score}%  
+        </div>  
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">  
+          <div style="background: #34C75920; padding: 12px; border-radius: 10px;">  
+            <div style="font-size: 24px; color: #34C759;">✅ ${correctCount}</div>  
+            <div style="font-size: 14px;">پاسخ صحیح</div>  
+          </div>  
+          <div style="background: #FF3B3020; padding: 12px; border-radius: 10px;">  
+            <div style="font-size: 24px; color: #FF3B30;">❌ ${newMistakes.length}</div>  
+            <div style="font-size: 14px;">پاسخ غلط</div>  
+          </div>  
+        </div>  
+        <div style="font-size: 16px; color: var(--text-secondary); margin-top: 10px;">  
+          دانش‌آموز: ${studentName}  
+        </div>  
+        <div style="font-size: 14px; color: #666; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e9ecef;">  
+          📚 کل اشتباهات ثبت شده: ${studentMistakes.length}  
+        </div>  
+      `;  
+      finalScoreEl.style.display = 'block';  
+      
+      showMessage(`✅ نمره شما: ${score}% - ${newMistakes.length} اشتباه ثبت شد`,   
+                  newMistakes.length > 0 ? 'warning' : 'success');  
+      
+      saveTestResult(correctCount, total, newMistakes.length);  
+    }  
+
+    function saveTestResult(correctCount, totalCount, mistakeCount = 0) {  
+      const result = {  
+        id: currentTestId,  
+        date: testStartTime,  
+        studentName: studentName,  
+        score: Math.round((correctCount / totalCount) * 100),  
+        correctCount,  
+        mistakeCount,  
+        totalCount,  
+        mode: currentPracticeMode,
+        questionType: questionType
+      };  
+      
+      testHistory.push(result);  
+      if (testHistory.length > 100) testHistory = testHistory.slice(-100);  
+      localStorage.setItem('testHistory', JSON.stringify(testHistory));  
+    }  
+
+    function loadStudentMistakes() {  
+      const saved = localStorage.getItem('studentMistakes');  
+      if (saved) {  
+        studentMistakes = JSON.parse(saved);  
+      }  
+    }  
+
+    function loadMistakesList() {  
+      const container = document.getElementById('practiceQuestionsContainer');  
+      const startBtn = document.getElementById('startPracticeBtn');  
+      
+      if (studentMistakes.length === 0) {  
+        container.innerHTML = `  
+          <div style="text-align: center; padding: 50px; background: #f8f9fa; border-radius: 15px;">  
+            <div style="font-size: 48px; margin-bottom: 20px;">🎯</div>  
+            <h3 style="margin-bottom: 10px;">هنوز اشتباهی ثبت نشده!</h3>  
+            <p style="color: var(--text-secondary);">با انجام تست، اشتباهات شما اینجا ذخیره می‌شوند</p>  
+          </div>  
+        `;  
+        startBtn.style.display = 'none';  
+      } else {  
+        const mistakeSummary = {};  
+        studentMistakes.forEach(m => {  
+          if (!mistakeSummary[m.id]) {  
+            mistakeSummary[m.id] = {  
+              type: m.type,
+              english: m.english,  
+              persian: m.persian,  
+              count: 0,  
+              lastDate: m.date  
+            };  
+          }  
+          mistakeSummary[m.id].count++;  
+        });  
+
+        let html = `  
+          <div style="margin-bottom: 20px;">  
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">  
+              <h3 style="display: flex; align-items: center; gap: 10px;">  
+                <span>📚</span>  
+                <span>لیست اشتباهات شما</span>  
+              </h3>  
+              <span style="background: #FF3B30; color: white; padding: 5px 12px; border-radius: 20px; font-size: 14px;">  
+                ${Object.keys(mistakeSummary).length} آیتم  
+              </span>  
+            </div>  
+            <div style="background: #FF3B3010; padding: 15px; border-radius: 12px; margin-bottom: 20px; border-right: 5px solid #FF3B30;">  
+              <p style="color: #FF3B30; font-weight: bold;">⚠️ توجه</p>  
+              <p style="color: var(--text-secondary); font-size: 14px;">  
+                اشتباهات شما تا زمانی که خودتان از پنل مدیریت پاک نکنید، حفظ می‌شوند.  
+              </p>  
+            </div>  
+        `;  
+        
+        Object.values(mistakeSummary).slice(0, 20).forEach(item => {  
+          const typeIcon = item.type === 'word' ? '🔤' : '📝';
+          html += `  
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 12px; margin-bottom: 10px; border-right: 5px solid #FF3B30;">  
+              <div style="display: flex; justify-content: space-between; align-items: center;">  
+                <div>
+                  <span style="font-size: 14px; color: #666; margin-left: 8px;">${typeIcon}</span>
+                  <span style="font-size: 18px; font-weight: bold;">${item.english}</span>
+                </div>
+                <span style="background: #FF3B30; color: white; padding: 4px 10px; border-radius: 15px; font-size: 12px;">  
+                  ${item.count} بار  
+                </span>  
+              </div>  
+              <div style="color: var(--text-secondary); margin-top: 8px; font-size: 16px;">  
+                ${item.persian}  
+              </div>  
+            </div>  
+          `;  
+        });  
+        
+        if (Object.keys(mistakeSummary).length > 20) {  
+          html += `  
+            <div style="text-align: center; padding: 15px; color: var(--text-secondary);">  
+              و ${Object.keys(mistakeSummary).length - 20} آیتم دیگر...  
+            </div>  
+          `;  
+        }  
+        
+        html += '</div>';  
+        container.innerHTML = html;  
+        startBtn.style.display = 'block';  
+        startBtn.textContent = `🚀 شروع تمرین اشتباهات`;  
+      }  
+      
+      updateAdminStats();  
+    }  
+
+    function startMistakePractice() {  
+      if (studentMistakes.length === 0) {  
+        showMessage('❌ هیچ اشتباهی برای تمرین وجود ندارد', 'error');  
+        return;  
+      }  
+
+      const uniqueIds = [...new Set(studentMistakes.map(m => m.id))];  
+      const mistakeQuestions = currentQuestions.filter(q => uniqueIds.includes(q.id));  
+
+      if (mistakeQuestions.length === 0) {  
+        showMessage('❌ سوالات اشتباه در بانک سوالات یافت نشد', 'error');  
+        return;  
+      }  
+
+      // فقط سوالات هم‌نوع با حالت انتخاب شده
+      const filteredMistakes = mistakeQuestions.filter(q => q.type === questionType);
+      
+      if (filteredMistakes.length === 0) {
+        showMessage(`❌ هیچ سوال ${questionType === 'word' ? 'لغتی' : 'جمله‌ای'} اشتباهی یافت نشد`, 'error');
+        return;
+      }
+      
+      let practiceCount = Math.min(selectedTestCount, filteredMistakes.length);  
+      const shuffled = [...filteredMistakes].sort(() => Math.random() - 0.5);  
+      testQuestions = shuffled.slice(0, practiceCount);  
+      
+      userAnswers = new Array(testQuestions.length).fill(null);  
+      currentQuestionIndex = 0;  
+      currentTestId = 'PRACTICE_' + Date.now();  
+      testStartTime = new Date().toLocaleString('fa-IR');  
+      
+      displayCurrentQuestion();  
+      document.getElementById('finalScore').style.display = 'none';  
+      
+      document.querySelectorAll('.tab, .tab-content').forEach(el => el.classList.remove('active'));  
+      document.querySelector('.tab[onclick*="newTest"]').classList.add('active');  
+      document.getElementById('newTest').classList.add('active');  
+      
+      showMessage(`📚 تمرین ${testQuestions.length} سوال از اشتباهات گذشته`, 'info');  
+    }  
+
+    function loadTestHistory() {  
+      const saved = localStorage.getItem('testHistory');  
+      if (saved) {  
+        testHistory = JSON.parse(saved);  
+      }  
+    }  
+
+    function loadHistoryContent() {  
+      const container = document.getElementById('historyContainer');  
+      
+      if (testHistory.length === 0) {  
+        container.innerHTML = `  
+          <div style="text-align: center; padding: 50px; background: #f8f9fa; border-radius: 15px;">  
+            <div style="font-size: 48px; margin-bottom: 20px;">📊</div>  
+            <h3 style="margin-bottom: 10px;">تاریخچه‌ای یافت نشد</h3>  
+            <p style="color: var(--text-secondary);">هنوز هیچ تستی انجام نداده‌اید</p>  
+          </div>  
+        `;  
+      } else {  
+        let html = '<h3 style="margin-bottom: 15px;">📊 تاریخچه تست‌ها</h3>';  
+        [...testHistory].reverse().slice(0, 20).forEach((test, index) => {  
+          const date = test.date || 'تاریخ نامشخص';  
+          const typeIcon = test.questionType === 'word' ? '🔤' : '📝';
+          html += `  
+            <div class="question" style="margin-bottom: 10px;">  
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">  
+                <span style="font-weight: bold;">تست ${testHistory.length - index} ${typeIcon}</span>  
+                <span style="color: var(--text-secondary); font-size: 12px;">${date}</span>  
+              </div>  
+              <div style="display: flex; justify-content: space-around; margin: 15px 0;">  
+                <div style="text-align: center;">  
+                  <div style="font-size: 24px; color: ${test.score >= 70 ? '#34C759' : '#FF3B30'}">${test.score}%</div>  
+                  <div style="font-size: 12px;">نمره</div>  
+                </div>  
+                <div style="text-align: center;">  
+                  <div style="font-size: 24px; color: #34C759;">✅ ${test.correctCount}</div>  
+                  <div style="font-size: 12px;">صحیح</div>  
+                </div>  
+                <div style="text-align: center;">  
+                  <div style="font-size: 24px; color: #FF3B30;">❌ ${test.mistakeCount || 0}</div>  
+                  <div style="font-size: 12px;">غلط</div>  
+                </div>  
+              </div>  
+            </div>  
+          `;  
+        });  
+        container.innerHTML = html;  
+      }  
+    }  
+
+    function toggleAdminPanel() {  
+      const password = prompt('🔐 لطفا رمز مدیریت را وارد کنید:');  
+      if (password === ADMIN_PASSWORD) {  
+        const panel = document.getElementById('adminPanel');  
+        panel.style.display = panel.style.display === 'none' ? 'block' : 'none';  
+        updateAdminStats();  
+        showMessage('✅ پنل مدیریت فعال شد', 'success');  
+      } else if (password) {  
+        showMessage('❌ رمز اشتباه است', 'error');  
+      }  
+    }  
+
+    function hideAdminPanel() {  
+      document.getElementById('adminPanel').style.display = 'none';  
+    }  
+
+    function updateAdminStats() {  
+      const totalMistakesEl = document.getElementById('adminTotalMistakes');  
+      if (totalMistakesEl) totalMistakesEl.textContent = studentMistakes.length;  
+      updateQuestionsCount();  
+    }  
+
+    function switchTab(tabName, e) {  
+      if (speechSynthesis) speechSynthesis.cancel();  
+      if (autoNextTimeout) clearTimeout(autoNextTimeout);  
+      
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));  
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));  
+      
+      document.getElementById(tabName).classList.add('active');  
+      e.target.classList.add('active');  
+      
+      if (tabName === 'history') loadHistoryContent();  
+      if (tabName === 'practiceMistakes') loadMistakesList();  
+    }  
+
+    function toggleDarkMode() {  
+      document.body.classList.toggle('dark-mode');  
+      const isDarkMode = document.body.classList.contains('dark-mode');  
+      localStorage.setItem('darkMode', isDarkMode);  
+      document.querySelector('.theme-toggle').textContent = isDarkMode ? '☀️' : '🌙';  
+    }  
+
+    function loadDarkMode() {  
+      const saved = localStorage.getItem('darkMode') === 'true';  
+      if (saved) {  
+        document.body.classList.add('dark-mode');  
+        document.querySelector('.theme-toggle').textContent = '☀️';  
+      }  
+    }  
+
+    function showMessage(text, type = 'info') {  
+      const messageEl = document.getElementById('message');  
+      messageEl.textContent = text;  
+      messageEl.style.display = 'block';  
+      
+      const colors = {  
+        success: { bg: '#d4f7dc', text: '#1F7E32' },  
+        error: { bg: '#ffe5e5', text: '#D70015' },  
+        warning: { bg: '#fff4d8', text: '#E68A00' },  
+        info: { bg: '#e5f2ff', text: '#0066CC' }  
+      };  
+      
+      messageEl.style.background = colors[type]?.bg || colors.info.bg;  
+      messageEl.style.color = colors[type]?.text || colors.info.text;  
+      
+      setTimeout(() => {  
+        messageEl.style.display = 'none';  
+      }, 4000);  
+    }  
+
+    window.onload = function() {  
+      initializeApp();  
+    };  
+  </script>  
+</body>  
+</html>
